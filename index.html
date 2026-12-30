@@ -1,153 +1,664 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="60 atividades para imprimir e retomar lápis, letras, sílabas e números em cerca de 15 minutos por dia.">
-  <link rel="icon" href="data:,">
-  <title>Volta às Aulas em 15 Minutos por Dia</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="60 atividades para imprimir e retomar lápis, letras, sílabas e números em cerca de 15 minutos por dia. Para crianças de 4 a 7 anos." />
+<link rel="icon" href="data:," />
+<title>Volta às Aulas em 15 Minutos por Dia — 60 atividades para imprimir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#1c2b63;
+    --ink-soft:#43508a;
+    --blue:#2d7ff9;
+    --sky:#e8f3ff;
+    --yellow:#ffc928;
+    --yellow-soft:#fff3cf;
+    --coral:#d92c1f;
+    --coral-dark:#b81f14;
+    --teal:#009b8a;
+    --purple:#7c4dff;
+    --pink:#ef5da8;
+    --green:#159947;
+    --line:#dbe6f7;
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:#fff;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  h1,h2,h3{font-family:"Baloo 2","Nunito",system-ui,sans-serif;line-height:1.08;margin:0}
+  p{margin:0}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  .topbar{
+    background:var(--ink);color:#fff;text-align:center;
+    font-weight:900;font-size:.92rem;padding:.55rem 1rem;letter-spacing:.01em;
+  }
+  .topbar b{color:var(--yellow)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 8% 18%, rgba(255,201,40,.55) 0 10px, transparent 11px),
+      radial-gradient(circle at 92% 12%, rgba(239,93,168,.4) 0 8px, transparent 9px),
+      radial-gradient(circle at 84% 78%, rgba(0,155,138,.35) 0 9px, transparent 10px),
+      radial-gradient(circle at 4% 86%, rgba(45,127,249,.35) 0 7px, transparent 8px),
+      linear-gradient(180deg,var(--sky),#fff 92%);
+    padding:2.4rem 0 3rem;
+  }
+  .hero-grid{display:grid;gap:2.2rem;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:.45rem;
+    background:#fff;border:2px solid var(--ink);border-radius:999px;
+    padding:.32rem .85rem;font-weight:900;font-size:.9rem;
+    box-shadow:3px 3px 0 var(--ink);
+  }
+  .badge .dot{width:10px;height:10px;border-radius:50%;background:var(--teal)}
+  h1{font-size:clamp(2.35rem,7.2vw,4.3rem);font-weight:800;margin:1rem 0 .9rem}
+  h1 .hl{
+    background:linear-gradient(transparent 58%, var(--yellow) 58%);
+    padding:0 .08em;white-space:nowrap;
+  }
+  h1 .blue{color:var(--blue)}
+  .lead{font-size:clamp(1.05rem,2.6vw,1.28rem);font-weight:700;color:var(--ink-soft);max-width:34rem}
+  .lead strong{color:var(--ink)}
+  .pain{
+    margin-top:1.1rem;background:#fff;border:2px dashed #f0b429;border-radius:16px;
+    padding:.85rem 1rem;font-weight:800;color:#7a5410;max-width:34rem;
+  }
+  .cta-row{margin-top:1.4rem;max-width:34rem}
+  .buy-btn{
+    display:flex;align-items:center;justify-content:center;gap:.6rem;
+    min-height:64px;padding:1rem 1.4rem;border-radius:18px;
+    background:var(--coral);color:#fff;text-decoration:none;text-align:center;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(1.08rem,3.4vw,1.3rem);line-height:1.15;
+    box-shadow:0 6px 0 var(--coral-dark);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .buy-btn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--coral-dark)}
+  .buy-btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--coral-dark)}
+  .buy-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .cta-note{margin-top:.7rem;text-align:center;font-weight:800;color:var(--ink-soft);font-size:.94rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.15rem}
+  .chip{
+    display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:2px solid var(--line);
+    border-radius:999px;padding:.34rem .8rem;font-weight:900;font-size:.9rem;
+  }
+  .chip svg{flex:none}
+
+  /* worksheet stack */
+  .stack{position:relative;max-width:480px;margin-inline:auto;width:100%;padding:1.2rem .4rem 1.6rem}
+  .sheet{
+    background:#fff;border:2.5px solid var(--ink);border-radius:16px;
+    box-shadow:6px 8px 0 rgba(28,43,99,.16);padding:1rem 1.1rem 1.15rem;
+  }
+  .sheet-back{position:absolute;inset:0 auto auto 0;width:72%;transform:rotate(-7deg);opacity:.95}
+  .sheet-mid{position:absolute;top:.4rem;right:0;width:70%;transform:rotate(6deg)}
+  .sheet-front{position:relative;width:82%;margin:2.6rem auto 0;transform:rotate(-1.5deg);z-index:2}
+  .sheet-head{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:.78rem;color:var(--ink-soft);margin-bottom:.55rem}
+  .sheet-title{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.25rem}
+  .big-letters{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:3.1rem;letter-spacing:.06em;line-height:1}
+  .trace-line{border-bottom:3px dotted #b9c8e8;height:2rem;position:relative}
+  .trace-line span{position:absolute;left:2px;top:-4px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.7rem;color:#c3d2f2}
+  .price-sticker{
+    position:absolute;z-index:3;right:-2px;bottom:0;width:128px;height:128px;border-radius:50%;
+    background:var(--yellow);border:3px solid var(--ink);box-shadow:4px 5px 0 var(--ink);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    transform:rotate(8deg);padding:.4rem;
+  }
+  .price-sticker small{font-weight:900;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+  .price-sticker strong{font-family:"Baloo 2",sans-serif;font-size:1.55rem;line-height:1}
+  .price-sticker span{font-weight:900;font-size:.78rem}
+  .abc-colors .a{color:var(--coral)} .abc-colors .b{color:var(--blue)} .abc-colors .c{color:var(--teal)}
+  .num-colors .n1{color:var(--purple)} .num-colors .n2{color:var(--pink)} .num-colors .n3{color:#f08c00}
+  .stars{font-size:1.5rem;letter-spacing:.35rem;color:var(--yellow);-webkit-text-stroke:1px #d99a00;line-height:1.2}
+  .shapes{display:flex;gap:.9rem;align-items:center;font-size:2rem;line-height:1}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:3.2rem 0}
+  .sec-head{max-width:42rem;margin-bottom:1.8rem}
+  .sec-head.center{margin-inline:auto;text-align:center}
+  h2{font-size:clamp(1.8rem,5vw,2.7rem);font-weight:800}
+  .sec-head p{margin-top:.6rem;font-size:1.06rem;font-weight:700;color:var(--ink-soft)}
+  .kicker{
+    display:inline-block;font-weight:900;font-size:.85rem;color:#fff;border-radius:999px;
+    padding:.22rem .8rem;margin-bottom:.7rem;transform:rotate(-1.2deg);
+  }
+  .k-blue{background:var(--blue)} .k-pink{background:var(--pink)} .k-teal{background:var(--teal)}
+  .k-purple{background:var(--purple)} .k-coral{background:var(--coral)}
+
+  .inside{background:var(--yellow-soft)}
+  .grid{display:grid;gap:1rem}
+  .card{
+    background:#fff;border:2.5px solid var(--ink);border-radius:var(--radius);
+    padding:1.25rem;box-shadow:5px 5px 0 rgba(28,43,99,.14);
+  }
+  .card .icon{
+    width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:.8rem;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.35rem;color:#fff;border:2.5px solid var(--ink);
+  }
+  .card h3{font-size:1.22rem;margin-bottom:.35rem}
+  .card p{font-weight:700;color:var(--ink-soft);font-size:.99rem}
+  .i-coral{background:var(--coral)} .i-blue{background:var(--blue)} .i-teal{background:var(--teal)}
+  .i-purple{background:var(--purple)} .i-pink{background:var(--pink)} .i-orange{background:#f08c00}
+  .bonus-strip{
+    margin-top:1rem;background:var(--ink);color:#fff;border-radius:var(--radius);
+    padding:1.25rem 1.4rem;display:grid;gap:.4rem;
+  }
+  .bonus-strip h3{font-size:1.3rem;color:var(--yellow)}
+  .bonus-strip p{font-weight:700;color:#d7e1ff}
+
+  /* samples */
+  .sample{
+    background:#fff;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;
+    box-shadow:5px 5px 0 rgba(28,43,99,.14);
+  }
+  .sample .paper{padding:1.1rem 1.15rem 1.25rem;min-height:196px}
+  .sample figcaption{
+    border-top:2.5px solid var(--ink);padding:.7rem 1rem;font-weight:900;background:var(--sky);
+  }
+  figure{margin:0}
+  .outline-letters{
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:3.4rem;line-height:1.05;letter-spacing:.08em;
+    color:#fff;-webkit-text-stroke:2.5px var(--blue);
+  }
+  .syllables{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.4rem}
+  .syllables span{
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.35rem;
+    border:2.5px solid var(--ink);border-radius:12px;padding:.15rem .7rem;background:#fff;
+  }
+  .syllables .s1{background:#ffe3e0}.syllables .s2{background:#e1eeff}.syllables .s3{background:#d9f5ef}
+  .syllables .s4{background:#fff3cf}.syllables .s5{background:#f3e8ff}
+  .count-row{font-size:2rem;letter-spacing:.3rem;line-height:1.35}
+  .write-boxes{display:flex;gap:.6rem;margin-top:.7rem}
+  .write-boxes span{
+    width:52px;height:52px;border:3px dashed #b9c8e8;border-radius:10px;
+    display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;
+    font-size:1.5rem;color:#c3d2f2;
+  }
+  .seq{display:flex;gap:.55rem;align-items:center;font-size:1.9rem;line-height:1;margin-top:.5rem;flex-wrap:wrap}
+  .seq .q{
+    width:48px;height:48px;border:3px dashed var(--purple);border-radius:50%;
+    display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;
+    font-size:1.4rem;color:var(--purple);background:#f3e8ff;
+  }
+
+  /* who */
+  .who{background:var(--sky)}
+  .who-card ul{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.55rem}
+  .who-card li{display:flex;gap:.6rem;font-weight:800;color:var(--ink-soft);align-items:flex-start}
+  .who-card li::before{
+    content:"✓";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    background:var(--teal);color:#fff;font-weight:900;font-size:.85rem;margin-top:1px;
+  }
+  .who-card h3{font-size:1.35rem}
+
+  /* steps */
+  .step{position:relative;padding-top:2rem}
+  .step .num{
+    position:absolute;top:-20px;left:1.1rem;width:48px;height:48px;border-radius:50%;
+    display:grid;place-items:center;color:#fff;font-family:"Baloo 2",sans-serif;
+    font-weight:800;font-size:1.4rem;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  }
+  .steps{margin-top:1.6rem;gap:1.8rem}
+
+  /* offer */
+  .offer{background:linear-gradient(180deg,#fff, var(--yellow-soft));padding-bottom:3.6rem}
+  .offer-card{
+    max-width:640px;margin-inline:auto;background:#fff;border:3px solid var(--ink);
+    border-radius:28px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;
+  }
+  .offer-top{background:var(--ink);color:#fff;text-align:center;padding:1.5rem 1.4rem 1.3rem}
+  .offer-top h2{color:#fff}
+  .offer-top p{color:#d7e1ff;font-weight:800;margin-top:.4rem}
+  .offer-body{padding:1.6rem 1.5rem 1.8rem}
+  .includes{list-style:none;margin:0 0 1.4rem;padding:0;display:grid;gap:.6rem}
+  .includes li{display:flex;gap:.65rem;font-weight:800;align-items:flex-start}
+  .includes li::before{
+    content:"✓";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    background:var(--green);color:#fff;font-weight:900;font-size:.85rem;margin-top:1px;
+  }
+  .price-line{text-align:center;margin-bottom:1.2rem}
+  .price-line .from{font-weight:900;color:var(--ink-soft)}
+  .price-line .big{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(3rem,11vw,4.2rem);line-height:1;color:var(--ink)}
+  .price-line .big sup{font-size:.38em;vertical-align:super}
+  .price-line .once{font-weight:900;color:var(--teal)}
+  .bump{
+    margin-top:1.3rem;border:2.5px dashed var(--purple);background:#f7f2ff;border-radius:16px;
+    padding:1rem 1.1rem;font-weight:800;color:#4a3485;
+  }
+  .bump strong{color:var(--purple)}
+  .guarantee{
+    display:flex;gap:1rem;align-items:center;margin-top:1.3rem;
+    background:#e9f9ee;border:2.5px solid var(--green);border-radius:16px;padding:1rem 1.1rem;
+  }
+  .guarantee h3{font-size:1.15rem;color:#0d6e33}
+  .guarantee p{font-weight:700;color:#2c5c3d;font-size:.97rem}
+  .shield{flex:none}
+
+  /* FAQ */
+  .faq-list{max-width:760px;margin-inline:auto;display:grid;gap:.8rem}
+  details{
+    background:#fff;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;
+    box-shadow:4px 4px 0 rgba(28,43,99,.12);
+  }
+  summary{
+    cursor:pointer;list-style:none;padding:1rem 1.2rem;min-height:56px;
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+    font-family:"Baloo 2",sans-serif;font-weight:700;font-size:1.08rem;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:var(--yellow);border:2.5px solid var(--ink);font-size:1.3rem;font-weight:800;line-height:1;
+  }
+  details[open] summary::after{content:"–"}
+  details .answer{padding:0 1.2rem 1.15rem;font-weight:700;color:var(--ink-soft)}
+
+  /* final */
+  .final{background:var(--ink);color:#fff;text-align:center;position:relative;overflow:hidden}
+  .final h2{color:#fff;font-size:clamp(2rem,6vw,3.1rem)}
+  .final h2 .hl{background:linear-gradient(transparent 58%, rgba(255,201,40,.85) 58%);padding:0 .08em}
+  .final p{color:#d7e1ff;font-weight:800;max-width:36rem;margin:1rem auto 0;font-size:1.08rem}
+  .final .cta-row{margin:1.7rem auto 0;max-width:520px}
+  .final .cta-note{color:#aebcf0}
+  footer{background:var(--ink);color:#8fa0dd;text-align:center;padding:0 1.2rem 2.2rem;font-weight:700;font-size:.88rem}
+  footer p{max-width:640px;margin-inline:auto}
+
+  /* sticky mobile CTA */
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(6px);
+    border-top:2.5px solid var(--ink);
+    padding:.65rem 1rem calc(.65rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;align-items:center;gap:.9rem;
+  }
+  .sticky-price{line-height:1.1;flex:none}
+  .sticky-price strong{font-family:"Baloo 2",sans-serif;font-size:1.35rem;display:block}
+  .sticky-price span{font-weight:900;font-size:.75rem;color:var(--ink-soft)}
+  .sticky-cta .buy-btn{flex:1;min-height:54px;padding:.7rem .9rem;font-size:1.05rem;border-radius:14px}
+
+  @media (min-width:760px){
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .bonus-strip{grid-template-columns:auto 1fr;align-items:center;gap:1.4rem}
+  }
+  @media (min-width:960px){
+    .hero{padding:3.6rem 0 4.2rem}
+    .hero-grid{grid-template-columns:1.05fr .95fr;gap:3rem}
+    section{padding:4.2rem 0}
+    .sticky-cta{display:none}
+    body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .buy-btn{transition:none}
+  }
+</style>
 </head>
 <body>
-  <div class="topbar">60 atividades para imprimir <span>•</span> crianças de <b>4 a 7 anos</b> <span>•</span> pagamento único</div>
 
-  <header class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="badge"><span class="dot"></span>Para mães, pais e professoras</span>
-        <h1>Volta às aulas em <span class="highlight">15 minutos</span> <span class="blue">por dia</span></h1>
-        <p class="lead">Um pack com <strong>60 atividades para imprimir</strong> para a criança retomar o lápis, as letras, as sílabas e os números antes da volta às aulas — <strong>sem depender de tela</strong>.</p>
-        <p class="pain">Nas férias, o tablet vira o melhor amigo e o lápis fica esquecido na gaveta. Na primeira semana de aula, vem a insegurança. Quinze minutinhos por dia mudam esse recomeço.</p>
-        <div class="cta-row">
-          <a class="buy-btn" href="#oferta">Quero as 60 atividades por R$ 19,90</a>
-          <p class="cta-note">PDF com 63 páginas A4 • Entrega digital após a confirmação do pagamento</p>
-        </div>
-        <div class="chips">
-          <span class="chip">🖨️ Imprime em casa</span>
-          <span class="chip">📅 Plano de 14 dias</span>
-          <span class="chip">🏅 Certificado</span>
-        </div>
+<div class="topbar">60 atividades para imprimir &nbsp;•&nbsp; crianças de <b>4 a 7 anos</b> &nbsp;•&nbsp; pagamento único</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span> Para mães, pais e professoras</span>
+      <h1>Volta às aulas em <span class="hl">15 minutos</span> <span class="blue">por dia</span></h1>
+      <p class="lead">Um pack com <strong>60 atividades para imprimir</strong> para a criança retomar o lápis, as letras, as sílabas e os números antes da volta às aulas — <strong>sem depender de tela</strong>.</p>
+      <p class="pain">Nas férias, o tablet vira o melhor amigo e o lápis fica esquecido na gaveta. Na primeira semana de aula, vem a insegurança. Quinze minutinhos por dia mudam esse recomeço.</p>
+      <div class="cta-row">
+        <a class="buy-btn" data-checkout href="https://pay.kiwify.com.br/F4envKC">Quero as 60 atividades por R$ 19,90</a>
+        <p class="cta-note">PDF com 63 páginas A4 • Entrega digital após a confirmação do pagamento</p>
       </div>
-
-      <div class="stack" aria-label="Prévia do material">
-        <div class="sheet sheet-back">
-          <div class="sheet-head"><span>COORDENAÇÃO</span><span>✏️</span></div>
-          <div class="trace-line"><span>∿∿∿∿∿</span></div>
-          <div class="trace-line"><span>⌒⌒⌒⌒⌒</span></div>
-          <div class="trace-line"><span>∿∿∿∿∿</span></div>
-        </div>
-        <div class="sheet sheet-mid">
-          <div class="sheet-head"><span>NÚMEROS</span><span>⭐</span></div>
-          <div class="number-row"><b class="purple">1</b><b class="pink">2</b><b class="orange">3</b></div>
-          <div class="stars">★★★★</div>
-        </div>
-        <div class="sheet sheet-front">
-          <div class="sheet-head"><span>ALFABETO</span><span>Nome: ______</span></div>
-          <div class="sheet-title">Vamos treinar as letrinhas?</div>
-          <div class="letter-row"><b class="coral">A</b><b class="blue">B</b><b class="teal">C</b></div>
-          <div class="trace-line"><span>A</span></div>
-          <div class="trace-line"><span>B</span></div>
-          <div class="shapes"><span class="pink-text">●</span><span class="blue-text">■</span><span class="orange-text">▲</span><span class="teal-text">★</span></div>
-        </div>
-        <div class="price-sticker"><small>Só</small><strong>R$ 19,90</strong><span>pagamento único</span></div>
+      <div class="chips">
+        <span class="chip">🖨️ Imprime em casa ou na papelaria</span>
+        <span class="chip">📅 Plano de uso de 14 dias</span>
+        <span class="chip">🏅 Certificado de conclusão</span>
       </div>
     </div>
-  </header>
 
-  <main>
-    <section class="inside">
-      <div class="wrap">
-        <div class="sec-head center">
-          <span class="kicker k-blue">O que vem dentro</span>
-          <h2>60 atividades, do traçado às primeiras contas</h2>
-          <p>Um PDF completo com 63 páginas em tamanho A4, organizado para você só imprimir e começar.</p>
-        </div>
-        <div class="grid grid-3">
-          <article class="card"><div class="icon coral">✏️</div><h3>Coordenação motora e traçado</h3><p>Linhas, curvas e caminhos para a mãozinha voltar a segurar o lápis com firmeza e confiança.</p></article>
-          <article class="card"><div class="icon blue">Aa</div><h3>Vogais e alfabeto completo</h3><p>Reconhecer, contornar e escrever cada letrinha, no ritmo da criança.</p></article>
-          <article class="card"><div class="icon teal">Ba</div><h3>Sílabas e primeiras palavras</h3><p>Juntar os sons e dar os primeiros passos na leitura e na escrita de palavras.</p></article>
-          <article class="card"><div class="icon purple">123</div><h3>Números e primeiras contas</h3><p>Contar, comparar quantidades e resolver as primeiras sominhas de um jeito leve.</p></article>
-          <article class="card"><div class="icon pink">◆●</div><h3>Sequências, formas e cores</h3><p>Observar padrões, completar sequências e reconhecer formas e cores brincando.</p></article>
-          <article class="card"><div class="icon orange">🏅</div><h3>Certificado de conclusão</h3><p>A criança termina o pack se sentindo capaz e orgulhosa.</p></article>
-        </div>
-        <div class="bonus-strip"><h3>📅 Plano de uso de 14 dias incluso</h3><p>Você não precisa montar nada: o plano indica o que fazer em cada dia, em sessões de cerca de 15 minutos.</p></div>
+    <div class="stack" aria-hidden="true">
+      <div class="sheet sheet-back">
+        <div class="sheet-head"><span>COORDENAÇÃO MOTORA</span><span>✏️</span></div>
+        <div class="trace-line"><span>∿∿∿</span></div>
+        <div class="trace-line"><span>⌒⌒⌒</span></div>
+        <div class="trace-line"><span>∿∿∿</span></div>
       </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <div class="sec-head center">
-          <span class="kicker k-pink">Espie por dentro</span>
-          <h2>É assim que as atividades chegam até você</h2>
-          <p>Páginas grandes, letras visíveis e espaço de sobra para traçar, pintar e escrever.</p>
-        </div>
-        <div class="grid grid-2">
-          <figure class="sample"><div class="paper"><div class="sheet-head"><span>TRAÇADO</span><span>✏️</span></div><div class="sheet-title">Siga o caminho com o lápis</div><div class="trace-line"><span>∿∿∿∿</span></div><div class="trace-line"><span>⌒⌒⌒⌒</span></div><div class="trace-line"><span>∿∿∿∿</span></div></div><figcaption>Coordenação motora e traçado</figcaption></figure>
-          <figure class="sample"><div class="paper"><div class="sheet-head"><span>VOGAIS</span><span>Nome: ______</span></div><div class="sheet-title">Contorne as vogais</div><div class="outline">A E I<br>O U</div></div><figcaption>Vogais e alfabeto completo</figcaption></figure>
-          <figure class="sample"><div class="paper"><div class="sheet-head"><span>SÍLABAS</span><span>🔤</span></div><div class="sheet-title">Junte os sons</div><div class="syllables"><span>BA</span><span>BE</span><span>BI</span><span>BO</span><span>BU</span></div><div class="boxes"><span>B</span><span>A</span><span>→</span><span>?</span></div></div><figcaption>Sílabas e primeiras palavras</figcaption></figure>
-          <figure class="sample"><div class="paper"><div class="sheet-head"><span>NÚMEROS</span><span>⭐</span></div><div class="sheet-title">Conte as estrelas</div><div class="count">⭐⭐⭐⭐⭐</div><div class="boxes"><span>5</span><span>+</span><span>2</span><span>=</span></div></div><figcaption>Números e primeiras contas</figcaption></figure>
-          <figure class="sample"><div class="paper"><div class="sheet-head"><span>SEQUÊNCIAS</span><span>🎨</span></div><div class="sheet-title">Qual é o próximo?</div><div class="sequence"><span class="circle">●</span><span class="square">■</span><span class="circle">●</span><span class="square">■</span><span class="question">?</span></div><div class="sequence"><span class="triangle">▲</span><span class="star">★</span><span class="triangle">▲</span><span class="star">★</span><span class="question">?</span></div></div><figcaption>Sequências, formas e cores</figcaption></figure>
-          <figure class="sample"><div class="paper certificate"><div class="medal">🏅</div><div class="sheet-title">Certificado de conclusão</div><p>Parabéns! Você completou as 60 atividades<br>e está pronto(a) para a volta às aulas.</p><div class="name-line"></div><small>nome da criança</small></div><figcaption>Certificado para comemorar</figcaption></figure>
-        </div>
+      <div class="sheet sheet-mid">
+        <div class="sheet-head"><span>NÚMEROS</span><span>⭐</span></div>
+        <div class="big-letters num-colors"><span class="n1">1</span><span class="n2">2</span><span class="n3">3</span></div>
+        <div class="stars">★★★★</div>
       </div>
-    </section>
-
-    <section class="who">
-      <div class="wrap">
-        <div class="sec-head center"><span class="kicker k-teal">Para quem é</span><h2>Feito para crianças de 4 a 7 anos</h2><p>Da educação infantil ao 1º ano: cada um avança no seu ritmo, sem pressão e sem comparação.</p></div>
-        <div class="grid grid-2">
-          <article class="card who-card"><h3>👨‍👩‍👧 Para mães, pais e responsáveis</h3><ul><li>Quer tirar a criança um pouco da tela nas férias.</li><li>Quer que ela volte para a escola lembrando das letras e números.</li><li>Não tem tempo de preparar atividades: é só imprimir.</li></ul></article>
-          <article class="card who-card"><h3>🍎 Para professoras</h3><ul><li>Material pronto para educação infantil e 1º ano.</li><li>Ideal para as primeiras semanas de aula e reforço.</li><li>Atividades variadas: letras, sílabas, números e formas.</li></ul></article>
-        </div>
+      <div class="sheet sheet-front">
+        <div class="sheet-head"><span>ALFABETO</span><span>Nome: ______</span></div>
+        <div class="sheet-title">Vamos treinar as letrinhas?</div>
+        <div class="big-letters abc-colors"><span class="a">A</span><span class="b">B</span><span class="c">C</span></div>
+        <div class="trace-line"><span>A</span></div>
+        <div class="trace-line"><span>B</span></div>
+        <div class="shapes"><span style="color:var(--pink)">●</span><span style="color:var(--blue)">■</span><span style="color:#f08c00">▲</span><span style="color:var(--teal)">★</span></div>
       </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <div class="sec-head center"><span class="kicker k-purple">Como funciona</span><h2>Em 3 passos, sem complicação</h2></div>
-        <div class="grid grid-3 steps">
-          <article class="card step"><span class="step-num blue">1</span><h3>Receba o PDF</h3><p>Após a confirmação do pagamento, você recebe o arquivo digital com as 63 páginas.</p></article>
-          <article class="card step"><span class="step-num pink">2</span><h3>Imprima as páginas</h3><p>Em casa ou na papelaria, em folha A4 comum. Separe lápis, borracha e lápis de cor.</p></article>
-          <article class="card step"><span class="step-num teal">3</span><h3>Faça por 15 minutos</h3><p>Siga o plano de 14 dias e faça uma sessão curtinha por dia, até o certificado final.</p></article>
-        </div>
+      <div class="price-sticker">
+        <small>Só</small>
+        <strong>R$ 19,90</strong>
+        <span>pagamento único</span>
       </div>
-    </section>
+    </div>
+  </div>
+</header>
 
-    <section class="offer" id="oferta">
-      <div class="wrap">
-        <div class="offer-card">
-          <div class="offer-top"><h2>Volta às Aulas em 15 Minutos por Dia</h2><p>Todo o conteúdo que você recebe hoje:</p></div>
-          <div class="offer-body">
-            <ul class="includes"><li>60 atividades para imprimir em 63 páginas A4</li><li>Coordenação motora, vogais, alfabeto e sílabas</li><li>Números, contas, sequências, formas e cores</li><li>Plano de uso de 14 dias</li><li>Certificado de conclusão</li><li>Entrega digital após a confirmação do pagamento</li></ul>
-            <div class="price-line"><div class="from">Tudo isso por apenas</div><div class="big"><sup>R$</sup> 19,90</div><div class="once">Pagamento único — sem mensalidade</div></div>
-            <a class="buy-btn checkout-link" href="#" role="button">Quero as 60 atividades por R$ 19,90</a>
-            <p class="cta-note">Você finaliza a compra na página segura da plataforma de pagamento.</p>
-            <div class="bump"><strong>Quer turbinar a matemática?</strong> No checkout, você pode adicionar o pack opcional <strong>Matemática Divertida</strong>, com 30 atividades extras, por R$ 9,90.</div>
-            <div class="guarantee"><span class="shield">✓</span><div><h3>Garantia de 7 dias</h3><p>Se não for o que você esperava, você pode pedir o reembolso conforme as regras da plataforma.</p></div></div>
+<!-- ================= O QUE VEM DENTRO ================= -->
+<section class="inside">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="kicker k-blue">O que vem dentro</span>
+      <h2>60 atividades, do traçado às primeiras contas</h2>
+      <p>Um PDF completo com 63 páginas em tamanho A4, organizado para você só imprimir e começar.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <div class="icon i-coral">✏️</div>
+        <h3>Coordenação motora e traçado</h3>
+        <p>Linhas, curvas e caminhos para a mãozinha voltar a segurar o lápis com firmeza e confiança.</p>
+      </article>
+      <article class="card">
+        <div class="icon i-blue">Aa</div>
+        <h3>Vogais e alfabeto completo</h3>
+        <p>Reconhecer, contornar e escrever cada letrinha, no ritmo da criança.</p>
+      </article>
+      <article class="card">
+        <div class="icon i-teal">Ba</div>
+        <h3>Sílabas e primeiras palavras</h3>
+        <p>Juntar os sons e dar os primeiros passos na leitura e na escrita de palavras.</p>
+      </article>
+      <article class="card">
+        <div class="icon i-purple">123</div>
+        <h3>Números, contagem e primeiras contas</h3>
+        <p>Contar, comparar quantidades e resolver as primeiras sominhas de um jeito leve.</p>
+      </article>
+      <article class="card">
+        <div class="icon i-pink">◆●</div>
+        <h3>Sequências, formas e cores</h3>
+        <p>Observar padrões, completar sequências e reconhecer formas e cores brincando.</p>
+      </article>
+      <article class="card">
+        <div class="icon i-orange">🏅</div>
+        <h3>Certificado de conclusão</h3>
+        <p>Para imprimir e entregar no final: a criança termina o pack se sentindo capaz e orgulhosa.</p>
+      </article>
+    </div>
+    <div class="bonus-strip">
+      <h3>📅 Plano de uso de 14 dias incluso</h3>
+      <p>Você não precisa montar nada nem adivinhar por onde começar: o plano indica o que fazer em cada dia, em sessões curtinhas de cerca de 15 minutos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AMOSTRA ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="kicker k-pink">Espie por dentro</span>
+      <h2>É assim que as atividades chegam até você</h2>
+      <p>Páginas grandes, letras bem visíveis e espaço de sobra para a criança traçar, pintar e escrever.</p>
+    </div>
+    <div class="grid grid-2">
+      <figure class="sample">
+        <div class="paper">
+          <div class="sheet-head"><span>TRAÇADO</span><span>✏️</span></div>
+          <div class="sheet-title">Siga o caminho com o lápis</div>
+          <div class="trace-line"><span>∿∿∿∿</span></div>
+          <div class="trace-line"><span>⌒⌒⌒⌒</span></div>
+          <div class="trace-line"><span>∿∿∿∿</span></div>
+          <div class="trace-line"><span>⌒⌒⌒⌒</span></div>
+        </div>
+        <figcaption>Coordenação motora e traçado</figcaption>
+      </figure>
+      <figure class="sample">
+        <div class="paper">
+          <div class="sheet-head"><span>VOGAIS</span><span>Nome: ______</span></div>
+          <div class="sheet-title">Contorne as vogais</div>
+          <div class="outline-letters">A E I<br>O U</div>
+        </div>
+        <figcaption>Vogais e alfabeto completo</figcaption>
+      </figure>
+      <figure class="sample">
+        <div class="paper">
+          <div class="sheet-head"><span>SÍLABAS</span><span>🔤</span></div>
+          <div class="sheet-title">Junte os sons</div>
+          <div class="syllables">
+            <span class="s1">BA</span><span class="s2">BE</span><span class="s3">BI</span>
+            <span class="s4">BO</span><span class="s5">BU</span>
+          </div>
+          <div class="write-boxes"><span>B</span><span>A</span><span>→</span><span>?</span></div>
+        </div>
+        <figcaption>Sílabas e primeiras palavras</figcaption>
+      </figure>
+      <figure class="sample">
+        <div class="paper">
+          <div class="sheet-head"><span>NÚMEROS</span><span>⭐</span></div>
+          <div class="sheet-title">Conte as estrelas</div>
+          <div class="count-row">⭐⭐⭐⭐⭐</div>
+          <div class="write-boxes"><span>5</span><span>+</span><span>2</span><span>=</span></div>
+        </div>
+        <figcaption>Números, contagem e primeiras contas</figcaption>
+      </figure>
+      <figure class="sample">
+        <div class="paper">
+          <div class="sheet-head"><span>SEQUÊNCIAS</span><span>🎨</span></div>
+          <div class="sheet-title">Qual é o próximo?</div>
+          <div class="seq">
+            <span style="color:var(--pink)">●</span><span style="color:var(--blue)">■</span>
+            <span style="color:var(--pink)">●</span><span style="color:var(--blue)">■</span>
+            <span class="q">?</span>
+          </div>
+          <div class="seq">
+            <span style="color:#f08c00">▲</span><span style="color:var(--teal)">★</span>
+            <span style="color:#f08c00">▲</span><span style="color:var(--teal)">★</span>
+            <span class="q">?</span>
+          </div>
+        </div>
+        <figcaption>Sequências, formas e cores</figcaption>
+      </figure>
+      <figure class="sample">
+        <div class="paper" style="text-align:center">
+          <div style="font-size:3rem;line-height:1">🏅</div>
+          <div class="sheet-title" style="font-size:1.6rem;margin-top:.4rem">Certificado de conclusão</div>
+          <p style="font-weight:800;color:var(--ink-soft);margin-top:.4rem">Parabéns! Você completou as 60 atividades<br>e está pronto(a) para a volta às aulas.</p>
+          <div class="trace-line" style="max-width:240px;margin:1rem auto 0"></div>
+          <p style="font-weight:900;font-size:.82rem;color:var(--ink-soft);margin-top:.35rem">nome da criança</p>
+        </div>
+        <figcaption>Certificado para imprimir e comemorar</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARA QUEM É ================= -->
+<section class="who">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="kicker k-teal">Para quem é</span>
+      <h2>Feito para crianças de 4 a 7 anos</h2>
+      <p>Da educação infantil ao 1º ano: cada um avança no seu ritmo, sem pressão e sem comparação.</p>
+    </div>
+    <div class="grid grid-2">
+      <article class="card who-card">
+        <h3>👨‍👩‍👧 Para mães, pais e responsáveis</h3>
+        <ul>
+          <li>Quer tirar a criança um pouco da tela nas férias, sem virar uma briga.</li>
+          <li>Quer que ela volte para a escola lembrando das letras e dos números.</li>
+          <li>Não tem tempo de preparar atividades: aqui é só imprimir e sentar junto por 15 minutinhos.</li>
+        </ul>
+      </article>
+      <article class="card who-card">
+        <h3>🍎 Para professoras</h3>
+        <ul>
+          <li>Material pronto para a educação infantil e o 1º ano, sem montar folha por folha.</li>
+          <li>Ótimo para as primeiras semanas de aula, revisão e reforço.</li>
+          <li>Atividades variadas: traçado, letras, sílabas, números, formas e cores.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMO FUNCIONA ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="kicker k-purple">Como funciona</span>
+      <h2>Em 3 passos, sem complicação</h2>
+    </div>
+    <div class="grid grid-3 steps">
+      <article class="card step">
+        <span class="num i-blue">1</span>
+        <h3>Receba o PDF</h3>
+        <p>Logo após a confirmação do pagamento, você recebe o arquivo digital com as 63 páginas.</p>
+      </article>
+      <article class="card step">
+        <span class="num i-pink">2</span>
+        <h3>Imprima as páginas</h3>
+        <p>Em casa ou na papelaria, em folha A4 comum. Separe lápis, borracha e lápis de cor.</p>
+      </article>
+      <article class="card step">
+        <span class="num i-teal">3</span>
+        <h3>15 minutos por dia</h3>
+        <p>Siga o plano de 14 dias e faça uma sessão curtinha por dia, até o certificado final.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OFERTA ================= -->
+<section class="offer" id="oferta">
+  <div class="wrap">
+    <div class="offer-card">
+      <div class="offer-top">
+        <h2>Volta às Aulas em 15 Minutos por Dia</h2>
+        <p>Tudo o que você recebe hoje:</p>
+      </div>
+      <div class="offer-body">
+        <ul class="includes">
+          <li>60 atividades para imprimir (63 páginas A4 em PDF)</li>
+          <li>Coordenação motora, vogais, alfabeto, sílabas e primeiras palavras</li>
+          <li>Números, contagem, primeiras contas, sequências, formas e cores</li>
+          <li>Plano de uso de 14 dias, cerca de 15 minutos por dia</li>
+          <li>Certificado de conclusão para imprimir</li>
+          <li>Entrega digital após a confirmação do pagamento</li>
+        </ul>
+        <div class="price-line">
+          <div class="from">Tudo isso por apenas</div>
+          <div class="big"><sup>R$</sup> 19,90</div>
+          <div class="once">Pagamento único — sem mensalidade</div>
+        </div>
+        <a class="buy-btn" data-checkout href="https://pay.kiwify.com.br/F4envKC">Quero as 60 atividades por R$ 19,90</a>
+        <p class="cta-note">Você finaliza a compra na página segura da plataforma de pagamento.</p>
+
+        <div class="bump">
+          <strong>Quer turbinar a matemática?</strong> No checkout, você pode adicionar o pack opcional <strong>Matemática Divertida</strong>, com 30 atividades extras, por apenas <strong>R$ 9,90</strong>. É opcional — o pack principal já é completo.
+        </div>
+
+        <div class="guarantee">
+          <svg class="shield" width="52" height="58" viewBox="0 0 52 58" fill="none" aria-hidden="true">
+            <path d="M26 3 47 10v16c0 14-9 23-21 29C14 49 5 40 5 26V10L26 3Z" fill="#159947" stroke="#0d6e33" stroke-width="3"/>
+            <path d="m16 28 7 7 13-14" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <h3>Garantia de 7 dias</h3>
+            <p>Se não for o que você esperava, você tem 7 dias para pedir o reembolso, conforme as regras da plataforma de pagamento.</p>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section class="faq-section">
-      <div class="wrap">
-        <div class="sec-head center"><span class="kicker k-coral">Perguntas frequentes</span><h2>Antes de garantir o seu</h2></div>
-        <div class="faq-list">
-          <details><summary>Como recebo as atividades?</summary><p>É um arquivo digital em PDF. Após a confirmação do pagamento, você recebe o acesso para baixar o material e imprimir quando quiser.</p></details>
-          <details><summary>Não tenho impressora em casa. E agora?</summary><p>Você pode imprimir em qualquer papelaria ou gráfica rápida, em folha A4 comum.</p></details>
-          <details><summary>Para qual idade o pack é indicado?</summary><p>Para crianças de 4 a 7 anos — da educação infantil ao 1º ano.</p></details>
-          <details><summary>O pagamento é mensal?</summary><p>Não. É um pagamento único de R$ 19,90, sem mensalidade ou cobrança recorrente.</p></details>
-          <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia para pedir o reembolso, conforme as regras da plataforma de pagamento.</p></details>
-        </div>
-      </div>
-    </section>
+<!-- ================= FAQ ================= -->
+<section style="padding-top:1rem">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="kicker k-coral">Perguntas frequentes</span>
+      <h2>Antes de garantir o seu</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Como recebo as atividades?</summary>
+        <p class="answer">É um arquivo digital em PDF. Após a confirmação do pagamento, você recebe o acesso para baixar o material com as 63 páginas e imprimir quando quiser.</p>
+      </details>
+      <details>
+        <summary>Não tenho impressora em casa. E agora?</summary>
+        <p class="answer">Sem problema: você pode imprimir em qualquer papelaria ou gráfica rápida, em folha A4 comum. Leve o arquivo no celular ou em um pen drive.</p>
+      </details>
+      <details>
+        <summary>Para qual idade o pack é indicado?</summary>
+        <p class="answer">Para crianças de 4 a 7 anos — da educação infantil ao 1º ano. As atividades vão do traçado e das vogais até sílabas, primeiras palavras e primeiras contas, então você pode começar pelo ponto certo para a sua criança e avançar no ritmo dela.</p>
+      </details>
+      <details>
+        <summary>O pagamento é mensal?</summary>
+        <p class="answer">Não. É um pagamento único de R$ 19,90 pelo pack completo. Sem mensalidade e sem cobrança recorrente.</p>
+      </details>
+      <details>
+        <summary>E se eu não gostar?</summary>
+        <p class="answer">Você tem 7 dias de garantia para pedir o reembolso, conforme as regras da plataforma de pagamento.</p>
+      </details>
+      <details>
+        <summary>Preciso de algum material especial?</summary>
+        <p class="answer">Só o básico: as páginas impressas, lápis, borracha e lápis de cor. O plano de 14 dias já indica o que fazer em cada sessão de cerca de 15 minutos.</p>
+      </details>
+    </div>
+  </div>
+</section>
 
-    <section class="final"><div class="wrap"><h2>Quinze minutinhos por dia.<br>Uma volta às aulas <span class="highlight">bem mais leve</span>.</h2><p>Imprima, sente junto e veja a criança retomar o lápis, as letrinhas e os números — longe da tela e perto de você.</p><div class="cta-row"><a class="buy-btn checkout-link" href="#">Quero as 60 atividades por R$ 19,90</a><p class="cta-note">Pagamento único • Garantia de 7 dias • Entrega digital</p></div></div></section>
-  </main>
+<!-- ================= FINAL ================= -->
+<section class="final">
+  <div class="wrap">
+    <h2>Quinze minutinhos por dia.<br>Uma volta às aulas <span class="hl">bem mais leve</span>.</h2>
+    <p>Imprima, sente junto e veja a criança retomar o lápis, as letrinhas e os números — longe da tela e perto de você.</p>
+    <div class="cta-row">
+      <a class="buy-btn" data-checkout href="https://pay.kiwify.com.br/F4envKC">Quero as 60 atividades por R$ 19,90</a>
+      <p class="cta-note">Pagamento único • Garantia de 7 dias • Entrega digital</p>
+    </div>
+  </div>
+</section>
+<footer>
+  <p>Volta às Aulas em 15 Minutos por Dia — material digital em PDF para imprimir. As atividades apoiam a rotina de prática em casa e na sala de aula; cada criança aprende no seu próprio ritmo.</p>
+</footer>
 
-  <footer><p>Volta às Aulas em 15 Minutos por Dia — material digital em PDF para imprimir. As atividades apoiam a rotina de prática em casa e na sala de aula.</p></footer>
+<!-- Sticky CTA (celular) -->
+<div class="sticky-cta">
+  <div class="sticky-price">
+    <strong>R$ 19,90</strong>
+    <span>pagamento único</span>
+  </div>
+  <a class="buy-btn" data-checkout href="https://pay.kiwify.com.br/F4envKC">Quero as 60 atividades</a>
+</div>
 
-  <div class="sticky-cta"><div class="sticky-price"><strong>R$ 19,90</strong><span>pagamento único</span></div><a class="buy-btn checkout-link" href="#">Quero as 60 atividades</a></div>
-  <script src="script.js"></script>
+<script>
+  // ============================================================
+  // LINK DO CHECKOUT — troque APENAS esta linha quando o produto
+  // estiver publicado na Kiwify. Todos os botões da página usam
+  // este endereço automaticamente.
+  // Exemplo: var CHECKOUT_URL = "https://pay.kiwify.com.br/XXXXXXX";
+  // ============================================================
+  var CHECKOUT_URL = "https://pay.kiwify.com.br/F4envKC";
+
+  document.querySelectorAll("[data-checkout]").forEach(function (btn) {
+    btn.setAttribute("href", CHECKOUT_URL);
+  });
+</script>
 </body>
 </html>
